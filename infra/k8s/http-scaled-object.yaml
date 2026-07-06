@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: zealous-matsumoto-6162329a83-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-cc03d4-coll-723e227c1f344fe1b6a42a66eda6b335/ # e.g. /infallible-naveen-... zealous-matsumoto-6162329a83/
+  scaleTargetRef:
+    name: zealous-matsumoto-6162329a83-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: zealous-matsumoto-6162329a83-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
